@@ -1,42 +1,50 @@
 ﻿using System;
 
-public class HealthcareFacility
+public class Training
 {
-    public int Patients { get; set; }
-    public int Doctors { get; set; }
-    public int Nurses { get; set; }
-    public int Beds { get; set; }
+    // Properties
+    public int Fan { get; set; }
+    public int Light { get; set; }
+    public int Desk { get; set; }
 
-    public void Add()
+    // Method
+    public void Display()
     {
-        Patients += 5;
-        Doctors += 2;
-        Nurses += 3;
-        Beds += 10;
+        Console.WriteLine("Fans: " + Fan);
+        Console.WriteLine("Lights: " + Light);
+        Console.WriteLine("Desks: " + Desk);
     }
 }
 
-public class Hospital : HealthcareFacility
+// Child Class
+public class Classroom : Training
 {
+    public int Projector { get; set; }
+
+    public void AddProjector()
+    {
+        Projector += 1;
+    }
 }
 
 public class Program
 {
     public static void Main(string[] args)
     {
-        Hospital hospital = new Hospital
-        {
-            Patients = 20,
-            Doctors = 5,
-            Nurses = 10,
-            Beds = 30
-        };
+        // Creating object
+        Classroom room = new Classroom();
 
-        hospital.Add();
+        // Initial quantities
+        room.Fan = 2;
+        room.Light = 5;
+        room.Desk = 5;
+        room.Projector = 1;
 
-        Console.WriteLine("Total Patients: " + hospital.Patients);
-        Console.WriteLine("Total Doctors: " + hospital.Doctors);
-        Console.WriteLine("Total Nurses: " + hospital.Nurses);
-        Console.WriteLine("Total Beds: " + hospital.Beds);
+        // Calling methods
+        room.Display();
+        room.AddProjector();
+
+        // Displaying updated quantity
+        Console.WriteLine("Projectors: " + room.Projector);
     }
 }
